@@ -1,0 +1,108 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "local",
+        "address": "local"
+      },
+      {
+        "tag": "remote",
+        "address": "1.1.1.1",
+        "detour": "wg"
+      }
+    ],
+    "rules": [
+      {
+        "geosite": [
+          "category-ru"
+        ],
+        "server": "local"
+      }
+    ],
+    "final": "remote"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "wireguard",
+      "tag": "wg",
+      "server": "95.182.115.202",
+      "server_port": 51820,
+
+      "private_key": "yB/aD8rBnmC6unFMFZ2BbFC+PdYmsTf1cWw2GUDCikg=",
+      "peer_public_key": "IU2m2CnZpvMXkwBI/YTavGRCOht3DN5dom3URpUP0iI=",
+      "pre_shared_key": "Ae4gXZjzbe+82RrOWtKb8m6vInleox27xRe21ybxmGs=",
+
+      "local_address": [
+        "10.8.0.4/32"
+      ],
+
+      "mtu": 1420
+    },
+
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+
+  "route": {
+    "auto_detect_interface": true,
+
+    "rules": [
+
+      {
+        "domain_suffix": [
+          "vk.com",
+          "vk.ru",
+          "vkvideo.ru",
+          "mail.ru",
+          "my.mail.ru",
+          "ok.ru",
+          "max.ru",
+          "rutube.ru",
+          "dzen.ru",
+          "yandex.ru",
+          "ya.ru",
+          "gosuslugi.ru",
+          "esia.gosuslugi.ru",
+          "sber.ru",
+          "sberbank.ru",
+          "tbank.ru",
+          "alfabank.ru",
+          "vtb.ru",
+          "ozon.ru",
+          "wildberries.ru",
+          "avito.ru",
+          "cdek.ru"
+        ],
+        "outbound": "direct"
+      },
+
+      {
+        "geoip": [
+          "ru"
+        ],
+        "outbound": "direct"
+      }
+
+    ],
+
+    "final": "wg"
+  }
+}
